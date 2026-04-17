@@ -1,0 +1,9 @@
+# 间隔任务示例 - 每30分钟执行一次麦蕊API采集
+id: "mairuiapi_interval"
+name: "麦蕊API定时采集"
+provider: "mairuiapi"
+task_name: null  # null表示执行所有任务
+enabled: false  # 默认禁用，需要时设置为 true
+type: "interval"
+interval_minutes: 30
+

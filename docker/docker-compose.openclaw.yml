@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: openclaw-ollama
+    volumes:
+      - ollama-data:/root/.ollama
+    ports:
+      - "11434:11434"
+    restart: unless-stopped
+    # 如果需要 GPU 支持，取消下面的注释
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  openclaw:
+    image: node:20-alpine
+    container_name: openclaw
+    working_dir: /app
+    volumes:
+      - openclaw-data:/app/data
+      - openclaw-config:/app/config
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - OLLAMA_BASE_URL=http://ollama:11434
+    command: >
+      sh -c "
+        npm install -g clawdbot@latest &&
+        clawdbot
+      "
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+volumes:
+  ollama-data:
+    driver: local
+  openclaw-data:
+    driver: local
+  openclaw-config:
+    driver: local
+

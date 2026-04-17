@@ -1,0 +1,30 @@
+# 每日同步行情数据与历史数据 - 配置示例
+# 
+# 将此配置添加到 config/settings.yaml 的 scheduler.tasks 中
+
+scheduler:
+  enabled: true  # 启用调度器
+  timezone: "Asia/Shanghai"
+  tasks:
+    # 每日同步行情数据与历史数据
+    # 每个交易日的 23:30 执行
+    - id: "sync_market_overview_daily"
+      name: "每日同步行情数据与历史数据"
+      provider: "eastmoney"
+      task_name: "sync_market_overview_with_history"
+      enabled: true
+      type: "daily"
+      daily_time: "23:30:00"
+    
+    # 或者使用 Cron 表达式（工作日的 23:30 执行）
+    # - id: "sync_market_overview_daily_cron"
+    #   name: "每日同步行情数据与历史数据（工作日）"
+    #   provider: "eastmoney"
+    #   task_name: "sync_market_overview_with_history"
+    #   enabled: true
+    #   type: "cron"
+    #   cron_hour: "23"
+    #   cron_minute: "30"
+    #   cron_second: "0"
+    #   cron_day_of_week: "mon-fri"  # 周一到周五
+

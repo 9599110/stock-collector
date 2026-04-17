@@ -1,0 +1,12 @@
+# Cron任务示例 - 工作日上午10点执行麦蕊API采集
+id: "mairuiapi_cron"
+name: "麦蕊API工作日采集"
+provider: "mairuiapi"
+task_name: "实时行情"  # 指定具体任务名称
+enabled: false  # 默认禁用，需要时设置为 true
+type: "cron"
+cron_hour: "10"
+cron_minute: "0"
+cron_second: "0"
+cron_day_of_week: "mon-fri"  # 周一至周五
+

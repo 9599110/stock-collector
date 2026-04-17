@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.env
+.venv/
+venv/
+ENV/
+env/
+
+# Build and distribution
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.python-version
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+logs/
+*.log
+data/proxies/*.txt
+!data/proxies/.gitkeep
+
+# Local runtime / cache (do not commit)
+cache/
+data/checkpoints/
+data/database/
+data/focus_stocks.txt
+scripts/tools/cache/
+
+# Environment variables
+.env.local
+.env.*.local

@@ -1,0 +1,87 @@
+default:
+  # 项目运行模式: production/prod(生产) / development/dev(开发) / test(测试)
+  # 开发模式和测试模式日志级别为 DEBUG，生产模式为 INFO
+  # 支持简写: prod, dev, test
+  mode: "dev"
+  request:
+    timeout: 10
+    retries: 3
+  proxies:
+    strategy: "round_robin"
+    pool:
+      - http://127.0.0.1:7890
+      - http://127.0.0.1:8888
+  providers:
+    enabled:
+      - example
+      - alt
+  # 麦蕊API配置
+  mairui_api:
+    licence: null  # 设置您的licence，或通过环境变量 MAIRUI_LICENCE 设置
+    storage_type: "mysql"  # 存储类型: sqlite/mysql/json
+    auto_save: true  # 是否自动保存数据
+    use_proxy: false  # 是否使用代理IP进行请求
+    request_interval_min: 0.5  # 请求间隔最小值（秒），实际间隔会在最小值和最大值之间随机
+    request_interval_max: 2.0  # 请求间隔最大值（秒），用于控制请求频率
+  # 东方财富配置
+  eastmoney:
+    use_proxy: true  # 是否使用代理IP进行请求
+    request_interval_min: 2  # 请求间隔最小值（秒），实际间隔会在最小值和最大值之间随机
+    request_interval_max: 3  # 请求间隔最大值（秒），用于控制请求频率
+  # MySQL数据库配置
+  mysql:
+    host: "localhost"
+    port: 3306
+    user: "root"
+    password: "kaixin"  # 设置MySQL密码
+    database: "stock_db"  # 数据库名称
+    charset: "utf8mb4"
+    autocommit: true
+    pool_size: 5
+    max_overflow: 10
+    pool_recycle: 3600
+  log:
+    path: "logs"
+    default_name: "stock_collector"
+    # level 如果为 null 或不设置，则根据 mode 自动设置:
+    # - dev/development/test: DEBUG
+    # - prod/production: INFO
+    # 也可以手动指定级别覆盖自动设置
+    level: null
+    stream: true
+    file: true
+    when: "D"
+    interval: 1
+    backup_count: 15
+    encoding: "utf-8"
+  scheduler:
+    enabled: false  # 是否启用任务调度器
+    timezone: "Asia/Shanghai"  # 时区
+    tasks:
+      # 示例：间隔任务（每30分钟执行一次）
+      # - id: "mairuiapi_interval"
+      #   name: "麦蕊API定时采集"
+      #   provider: "mairuiapi"
+      #   task_name: null  # null表示执行所有任务
+      #   enabled: true
+      #   type: "interval"
+      #   interval_minutes: 30
+      # 示例：每日任务（每天9:30执行）
+      # - id: "eastmoney_daily"
+      #   name: "东方财富每日采集"
+      #   provider: "eastmoney"
+      #   task_name: null
+      #   enabled: true
+      #   type: "daily"
+      #   daily_time: "09:30:00"
+      # 示例：Cron任务（工作日上午10点执行）
+      # - id: "mairuiapi_cron"
+      #   name: "麦蕊API工作日采集"
+      #   provider: "mairuiapi"
+      #   task_name: "实时行情"
+      #   enabled: true
+      #   type: "cron"
+      #   cron_hour: "10"
+      #   cron_minute: "0"
+      #   cron_second: "0"
+      #   cron_day_of_week: "mon-fri"

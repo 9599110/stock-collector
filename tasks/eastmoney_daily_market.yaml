@@ -1,0 +1,10 @@
+# 东方财富每日行情采集任务
+# 每个交易日的23:30执行，采集当日所有交易数据并存储到MySQL
+id: "eastmoney_daily_market"
+name: "东方财富每日行情采集"
+provider: "eastmoney"
+task_name: "collect_today_market_overview"  # 任务名称
+enabled: true  # 启用此任务
+type: "daily"
+daily_time: "23:30:00"  # 每个交易日的23:30执行
+
