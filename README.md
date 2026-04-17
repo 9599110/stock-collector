@@ -16,8 +16,9 @@ Stock Collector is a modular Python project for gathering stock information from
 ## 快速开始
 
 ```bash
-# 进入项目目录
-cd /Users/cy/myProject/python/stock-collector
+# 获取代码
+git clone git@github.com:9599110/stock-collector.git
+cd stock-collector
 
 # 创建虚拟环境（推荐）
 python3.10 -m venv .venv
@@ -26,8 +27,8 @@ python3 -m venv .venv
 
 # 激活虚拟环境
 source .venv/bin/activate  # Linux/Mac
-# 或
-.venv\Scripts\activate  # Windows
+# 或（Windows PowerShell）
+.venv\\Scripts\\Activate.ps1
 
 # 安装项目（可编辑模式）
 pip install -e .
